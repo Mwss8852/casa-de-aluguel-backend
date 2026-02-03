@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Reserva {
+  id         Int      @id @default(autoincrement())
+  nome       String
+  dataInicio DateTime @db.Date
+  dataFim    DateTime @db.Date
+  total      Float    @db.Real
+}
